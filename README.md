@@ -193,8 +193,10 @@ If your whole request fits in two or three clear sentences, just ask plainly. A 
 .claude-plugin/marketplace.json           lets Claude install it from this repo
 skills/xqc-style-prompting/SKILL.md       the skill itself
 README.md                                 this page
+LICENSE                                   what you can and can't do with it
+icon.png                                  plugin icon
 ```
 
 ## License
 
-No license is granted for reuse. All rights reserved.
+All rights reserved. You can install it and use it as it is, and the prompts you make with it are yours. You can't copy, share, sell or change it without permission. See [LICENSE](LICENSE) for the full terms.
