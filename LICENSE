@@ -1,21 +1,21 @@
-Copyright (c) 2026 analyst5-lab. All rights reserved.
+MIT License
 
-This repository, including the xQc-style prompting skill, its plugin files,
-its documentation and its icon ("the Work"), belongs to the copyright holder.
+Copyright (c) 2026 analyst5-lab
 
-You may install and use the Work, without changing it, to write prompts for
-yourself or for your own work. The prompts you make with it are yours to use.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Without written permission from the copyright holder, you may not:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-- copy the Work, except as needed to install and use it as allowed above;
-- publish, share, sell or sublicense the Work or any part of it;
-- change the Work or make new works based on it.
-
-This does not limit any rights that the copyright holder grants separately by
-publishing the Work on a platform such as GitHub or a plugin directory, under
-that platform's terms.
-
-THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
-IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY ARISING FROM THE WORK OR ITS USE.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

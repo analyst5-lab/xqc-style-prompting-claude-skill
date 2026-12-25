@@ -199,4 +199,4 @@ icon.png                                  plugin icon
 
 ## License
 
-All rights reserved. You can install it and use it as it is, and the prompts you make with it are yours. You can't copy, share, sell or change it without permission. See [LICENSE](LICENSE) for the full terms.
+MIT. You can use, copy, change and share it, as long as you keep the copyright and license notice. See [LICENSE](LICENSE) for the full terms.
