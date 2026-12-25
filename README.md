@@ -194,7 +194,6 @@ If your whole request fits in two or three clear sentences, just ask plainly. A 
 skills/xqc-style-prompting/SKILL.md       the skill itself
 README.md                                 this page
 LICENSE                                   what you can and can't do with it
-icon.png                                  plugin icon
 ```
 
 ## License
