@@ -1,0 +1,14 @@
+{
+  "name": "xqc-style-prompting",
+  "description": "Marketplace for the xQc-style prompting plugin.",
+  "owner": {
+    "name": "xqc-style-prompting maintainer"
+  },
+  "plugins": [
+    {
+      "name": "xqc-style-prompting",
+      "source": "./",
+      "description": "Turns a rough request into a prompt written in xQc's loud, spoken style that is still a clear brief."
+    }
+  ]
+}

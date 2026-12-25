@@ -1,0 +1,13 @@
+{
+  "name": "xqc-style-prompting",
+  "displayName": "xQc-style prompting",
+  "version": "1.0.0",
+  "description": "Turns a rough request into a prompt written in xQc's loud, spoken style that is still a clear brief, ending with a plain recap. Unofficial fan-made style tool, not affiliated with or endorsed by xQc.",
+  "keywords": [
+    "prompt-engineering",
+    "prompts",
+    "skills",
+    "xqc-style",
+    "claude-code-plugin"
+  ]
+}
