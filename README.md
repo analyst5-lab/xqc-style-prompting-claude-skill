@@ -1,24 +1,45 @@
 # xQc-style prompting
 
-A Claude plugin for **v2** of the xQc-style prompting skill. It writes ultra-effective prompts in xQc's loud, spoken style mixed with proven prompting methods, and it can also understand and carry out messy, loud, rambling, or rage-style prompts accurately.
+A Claude plugin for **v4.0.0** of the xQc-style prompting skill. It writes ultra-effective prompts in xQc's loud, spoken style, powered by a 5-Pillar Agentic Engine and 2026 Frontier Context & Model Calibration. It can also decode and carry out messy, loud, rambling, or rage-style prompts accurately.
 
 > Unofficial and fan-made. Not affiliated with or endorsed by xQc. This copies a style. It is not the person, and no line should be presented as his quote unless it is listed under "Real quotes" in the skill.
 
-**Contents:** [What it does](#what-it-does) · [Two modes](#two-modes) · [Slash commands](#slash-commands) · [Install](#install) · [How to use it](#how-to-use-it) · [When to skip it](#when-to-skip-it) · [Questions](#questions) · [License](#license)
+**Contents:** [What's new in v4](#whats-new-in-v4) · [What it does](#what-it-does) · [Two modes](#two-modes) · [Slash commands](#slash-commands) · [Install](#install) · [How to use it](#how-to-use-it) · [When to skip it](#when-to-skip-it) · [Questions](#questions) · [License](#license)
+
+## What's new in v4
+
+v4.0.0 upgrades the skill from v2 with a frontier-model and agentic-execution layer:
+
+- **5-Pillar Agentic Engine**
+  - Verify-critique-fix loops, with a stop after 3 failed attempts on the same bug
+  - Contract-first swarms: planner freezes interfaces first, workers get disjoint ownership, orchestrator verifies end-to-end
+  - Runtime-grounded verification against real files, builds, tests, browsers, and renders
+  - Concrete "what I see" checks plus positive visual framing
+  - 5-second anti-slop taste gate, graded on Coherence, Originality, Craft, and Functionality
+- **2026 Frontier Context & Model Calibration**
+  - Unhobbling: state each rule once, in the right place
+  - Explain-why rules so modern models generalize
+  - Progressive disclosure and static-prefix prompt caching for system/agent prompts
+  - Dropping legacy chain-of-thought ("think step by step") on frontier models
+  - Karpathy-style coding-agent guardrails: bias toward action on reversible work, surface silent assumptions, avoid bloated abstractions and dead code
+  - Compaction-surviving `STATE.md` / `LOG.md` pattern for long-horizon work
+  - 2026 positive-framing image/video specs, with numbered reference roles
+- **All 9 slash commands** (`/xqc`, `/plain`, `/cook`, `/mega-cook`, `/dont-overcook`, `/swarm`, `/zerg [N]`, `/no-mistakes`, `/back-to-work`) plus **Mode A** (prompt-only) and **Mode B** (decode and execute)
+- **New verified Dec 22, 2026 `@xQc` concurrency quote** about capping parallel AI work after overloading a machine
 
 ## What it does
 
 - Works on any topic: code, writing, images, planning, data, and more.
 - **Mode A** turns a rough idea into a high-performing prompt that still reads as a razor-sharp brief, then ends with a calm `"In plain words:"` recap.
 - **Mode B** decodes a messy, loud, or command-driven prompt and carries out the work.
-- Mixes xQc spoken style with method-backed prompting: format and limits, few-shot examples, retrieval, verification, staged builds, and other techniques that change the result.
+- Mixes xQc spoken style with the 5-Pillar Agentic Engine and 2026 frontier methods, using only the pillars the task actually needs.
 - Keeps every number, name, date, and other fact you gave, unchanged.
 - Supports slash commands for every xQc term. Spoken forms still work, and commands can be combined.
 
 ## Two modes
 
-- **Mode A — Write a prompt (default).** You give an idea, a rough request, a prompt to upgrade, or `/xqc` plus an idea. The skill returns the finished prompt, not the finished task, unless you explicitly ask it to execute the work.
-- **Mode B — Understand and carry out a prompt.** You send a messy, loud, rambling, or command-driven prompt and want the work done. The skill decodes the request, honors later corrections and `"In plain words:"` recaps, then carries it out.
+- **Mode A — Write a prompt (default).** You give an idea, a rough request, a prompt to upgrade, or `/xqc` plus an idea. The skill returns only the finished prompt. It does not build, run, execute, or apply the prompt unless you explicitly ask.
+- **Mode B — Understand and carry out a prompt.** You send a messy, loud, rambling, or command-driven prompt and want the work done. The skill decodes the request, inspects the real workspace, honors later corrections and `"In plain words:"` recaps, then executes.
 
 ## Slash commands
 
@@ -26,17 +47,17 @@ Every xQc term works as a slash command, alone or combined. Spoken forms work th
 
 | Command | Spoken form | What it does |
 |---|---|---|
-| `/xqc <idea>` | xQc style | Mode A: write the prompt in the default mix (xQc spoken opening + best-fitting prompting methods + `"In plain words:"` recap). Do not execute unless asked. |
-| `/plain <idea>` | plain / formal | Mode A: write the same high-bar brief and methods in a calm, neutral voice instead of xQc style. |
-| `/cook <task>` | cook | Stop planning and build now. Skip long outlines and go straight to a working result. |
-| `/mega-cook <task>` | mega cook | Top quality: take time, include what an expert would never skip, test, and polish weak spots. |
-| `/dont-overcook <task>` | don't overcook | Keep it simple and tight. Ship the smallest clean version with no extras. |
-| `/swarm <task>` | swarm it | Split independent parts across parallel helpers/subagents. If parallel helpers aren't available, run each independent part cleanly one by one. |
-| `/zerg [N] <task>` | zerg it | Large parallel swarm with a hard cap of `N` helpers (default `10` if omitted). Never exceed the cap. |
-| `/no-mistakes <task>` | make no mistakes | Attach a concrete pass/fail check and verify it with real evidence before finishing. Never leave it as a vague warning. |
-| `/back-to-work <fixes>` | back to work | Correction pass only: fix only what is listed, leave everything else untouched, and return the full updated result. |
+| `/xqc <idea>` | xQc style | Mode A: default mix (xQc spoken voice + 5-Pillar and 2026 Frontier methods + `"In plain words:"` recap). Do not execute unless asked. |
+| `/plain <idea>` | plain / formal | Mode A: same high-bar brief and methods in a calm, neutral voice instead of xQc style. |
+| `/cook <task>` | cook | Stop planning and build now. Skip long outlines, inspect the real workspace, and ship a working result fast. |
+| `/mega-cook <task>` | mega cook | Top-tier craft: activate all applicable pillars, including expert essentials, bold anti-slop taste, real tool/visual verification, and an internal critique-and-fix pass. |
+| `/dont-overcook <task>` | don't overcook | Keep it tight and focused. Ship the smallest clean version with zero extra features, no bloat, and no unnecessary swarming. |
+| `/swarm <task>` | swarm it | Contract-first parallel delegation across independent workers with disjoint file/domain ownership and an orchestrator verification pass. Skip swarming if the work is tightly coupled or small. |
+| `/zerg [N] <task>` | zerg it | Large contract-first swarm with a hard cap of `N` workers (default `10` if omitted). Never exceed the cap. |
+| `/no-mistakes <task>` | make no mistakes | Attach concrete pass/fail checks proportional to risk, run real tool/end-to-end verification, and report only measured evidence. |
+| `/back-to-work <fixes>` | back to work | Targeted correction pass: lock everything working untouched, fix only the listed defects, verify no regressions, and return the full updated result. |
 
-Commands can be combined, for example `/xqc /mega-cook ...` or `/swarm /no-mistakes ...`. Spoken forms such as `cook`, `swarm it`, and `mega cook` still work.
+Commands can be combined, for example `/xqc /mega-cook /swarm ...` or `/swarm /no-mistakes ...`. Spoken forms such as `cook`, `swarm it`, and `mega cook` still work.
 
 In Claude Code, `/xqc-style-prompting:xqc-style-prompting` also runs the skill directly.
 
@@ -88,9 +109,9 @@ Paste the contents of `SKILL.md` into the chat or the custom instructions, then 
    /swarm /no-mistakes build the landing page, the pricing page, and the contact form
    ```
 
-2. **In Mode A, check the notes after the prompt.** The skill lists methods used, guesses made, and any placeholders you must fill. If a guess is wrong, say so.
+2. **In Mode A, check the notes after the prompt.** The skill lists methods/pillars used, guesses made, and any placeholders you must fill. If a guess is wrong, say so.
 3. **Copy the prompt** into the AI you want to do the work, unless you asked the skill to carry it out.
-4. **Correct with `/back-to-work`.** Name only what to fix. The skill leaves everything else untouched and returns the full updated result.
+4. **Correct with `/back-to-work`.** Name only what to fix. The skill leaves working parts untouched, verifies no regressions, and returns the full updated result.
 
 **To get better prompts out of it,** say who it is for, the one thing that matters most, and anything you do not want. Give exact numbers, names, and dates if you have them.
 

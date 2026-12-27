@@ -1,8 +1,8 @@
 {
   "name": "xqc-style-prompting",
   "displayName": "xQc-style prompting",
-  "version": "2.0.0",
-  "description": "v2 supports Mode A (writing ultra-effective xQc-style, method-backed prompts) and Mode B (understanding and carrying out messy or rage-style prompts), plus slash commands /xqc, /plain, /cook, /mega-cook, /dont-overcook, /swarm, /zerg, /no-mistakes, and /back-to-work. Unofficial fan-made style tool, not affiliated with or endorsed by xQc.",
+  "version": "4.0.0",
+  "description": "v4 writes ultra-effective xQc-style prompts with the 5-Pillar Agentic Engine and 2026 Frontier Context & Model Calibration (Mode A), and decodes and carries out messy or rage-style prompts (Mode B). Slash commands: /xqc, /plain, /cook, /mega-cook, /dont-overcook, /swarm, /zerg, /no-mistakes, /back-to-work. Unofficial fan-made style tool, not affiliated with or endorsed by xQc.",
   "author": {
     "name": "analyst5-lab",
     "url": "https://github.com/analyst5-lab"
