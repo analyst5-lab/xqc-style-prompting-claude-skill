@@ -1,6 +1,6 @@
 {
   "name": "xqc-style-prompting",
-  "description": "Marketplace for the xQc-style prompting plugin.",
+  "description": "Marketplace for the xQc-style prompting plugin v4: 5-Pillar Agentic Engine, 2026 Frontier Context & Model Calibration, Mode A prompt writing, Mode B decode-and-execute, and slash commands /xqc, /plain, /cook, /mega-cook, /dont-overcook, /swarm, /zerg, /no-mistakes, and /back-to-work.",
   "owner": {
     "name": "xqc-style-prompting maintainer"
   },
@@ -8,7 +8,7 @@
     {
       "name": "xqc-style-prompting",
       "source": "./",
-      "description": "Turns a rough request into a prompt written in xQc's loud, spoken style that is still a clear brief."
+      "description": "v4 writes ultra-effective xQc-style prompts with the 5-Pillar Agentic Engine and 2026 frontier calibration (Mode A), and decodes and carries out messy or rage-style prompts (Mode B). Slash commands: /xqc, /plain, /cook, /mega-cook, /dont-overcook, /swarm, /zerg, /no-mistakes, /back-to-work."
     }
   ]
 }

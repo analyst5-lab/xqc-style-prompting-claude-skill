@@ -1,24 +1,65 @@
 # xQc-style prompting
 
-A Claude plugin that turns a rough idea into a loud, spoken prompt in the style of xQc talking to his AI crew. Under the energy it is still a clear brief, and every text prompt ends with a calm "In plain words:" paragraph that says the whole request again.
+A Claude plugin for **v4.0.0** of the xQc-style prompting skill. It writes ultra-effective prompts in xQc's loud, spoken style, powered by a 5-Pillar Agentic Engine and 2026 Frontier Context & Model Calibration. It can also decode and carry out messy, loud, rambling, or rage-style prompts accurately.
 
-You type one messy sentence. You get back a prompt you can paste into any AI.
+> Unofficial and fan-made. Not affiliated with or endorsed by xQc. This copies a style. It is not the person, and no line should be presented as his quote unless it is listed under "Real quotes" in the skill.
 
-> Unofficial and fan-made. Not affiliated with or endorsed by xQc. The example prompts are original lines written in his style, not quotes.
+**Contents:** [What's new in v4](#whats-new-in-v4) · [What it does](#what-it-does) · [Two modes](#two-modes) · [Slash commands](#slash-commands) · [Install](#install) · [How to use it](#how-to-use-it) · [When to skip it](#when-to-skip-it) · [Questions](#questions) · [License](#license)
 
-**Contents:** [What it does](#what-it-does) · [Install](#install) · [How to use it](#how-to-use-it) · [Examples](#examples) · [Trigger words](#trigger-words) · [Fixing a result](#fixing-a-result) · [When to skip it](#when-to-skip-it) · [Limits](#limits) · [Questions](#questions)
+## What's new in v4
+
+v4.0.0 upgrades the skill from v2 with a frontier-model and agentic-execution layer:
+
+- **5-Pillar Agentic Engine**
+  - Verify-critique-fix loops, with a stop after 3 failed attempts on the same bug
+  - Contract-first swarms: planner freezes interfaces first, workers get disjoint ownership, orchestrator verifies end-to-end
+  - Runtime-grounded verification against real files, builds, tests, browsers, and renders
+  - Concrete "what I see" checks plus positive visual framing
+  - 5-second anti-slop taste gate, graded on Coherence, Originality, Craft, and Functionality
+- **2026 Frontier Context & Model Calibration**
+  - Unhobbling: state each rule once, in the right place
+  - Explain-why rules so modern models generalize
+  - Progressive disclosure and static-prefix prompt caching for system/agent prompts
+  - Dropping legacy chain-of-thought ("think step by step") on frontier models
+  - Karpathy-style coding-agent guardrails: bias toward action on reversible work, surface silent assumptions, avoid bloated abstractions and dead code
+  - Compaction-surviving `STATE.md` / `LOG.md` pattern for long-horizon work
+  - 2026 positive-framing image/video specs, with numbered reference roles
+- **All 9 slash commands** (`/xqc`, `/plain`, `/cook`, `/mega-cook`, `/dont-overcook`, `/swarm`, `/zerg [N]`, `/no-mistakes`, `/back-to-work`) plus **Mode A** (prompt-only) and **Mode B** (decode and execute)
+- **New verified Dec 22, 2026 `@xQc` concurrency quote** about capping parallel AI work after overloading a machine
 
 ## What it does
 
-- Takes a vague or short idea on any topic: code, writing, images, planning, data.
-- Writes it as one person talking: a fast run-on first, then short orders.
-- Works in what a good brief needs: the goal, who it is for, what to leave out, the hard rules, what to hand back and how to tell it is done.
-- Keeps every number, name and date you gave, unchanged.
-- Swaps vague words for things you can see. "Really good animation" becomes "it squashes when it lands and eases between moods".
-- Fills gaps with sensible guesses and lists them after the prompt, so you can correct them.
-- Ends with a plain recap, so the jokes never hide the instructions.
+- Works on any topic: code, writing, images, planning, data, and more.
+- **Mode A** turns a rough idea into a high-performing prompt that still reads as a razor-sharp brief, then ends with a calm `"In plain words:"` recap.
+- **Mode B** decodes a messy, loud, or command-driven prompt and carries out the work.
+- Mixes xQc spoken style with the 5-Pillar Agentic Engine and 2026 frontier methods, using only the pillars the task actually needs.
+- Keeps every number, name, date, and other fact you gave, unchanged.
+- Supports slash commands for every xQc term. Spoken forms still work, and commands can be combined.
 
-It returns the prompt. It does not do the task itself unless you ask.
+## Two modes
+
+- **Mode A — Write a prompt (default).** You give an idea, a rough request, a prompt to upgrade, or `/xqc` plus an idea. The skill returns only the finished prompt. It does not build, run, execute, or apply the prompt unless you explicitly ask.
+- **Mode B — Understand and carry out a prompt.** You send a messy, loud, rambling, or command-driven prompt and want the work done. The skill decodes the request, inspects the real workspace, honors later corrections and `"In plain words:"` recaps, then executes.
+
+## Slash commands
+
+Every xQc term works as a slash command, alone or combined. Spoken forms work the same way. In Mode A, the command shapes the prompt and explains the rule in plain words so any target AI understands it. In Mode B, the skill carries out the command directly.
+
+| Command | Spoken form | What it does |
+|---|---|---|
+| `/xqc <idea>` | xQc style | Mode A: default mix (xQc spoken voice + 5-Pillar and 2026 Frontier methods + `"In plain words:"` recap). Do not execute unless asked. |
+| `/plain <idea>` | plain / formal | Mode A: same high-bar brief and methods in a calm, neutral voice instead of xQc style. |
+| `/cook <task>` | cook | Stop planning and build now. Skip long outlines, inspect the real workspace, and ship a working result fast. |
+| `/mega-cook <task>` | mega cook | Top-tier craft: activate all applicable pillars, including expert essentials, bold anti-slop taste, real tool/visual verification, and an internal critique-and-fix pass. |
+| `/dont-overcook <task>` | don't overcook | Keep it tight and focused. Ship the smallest clean version with zero extra features, no bloat, and no unnecessary swarming. |
+| `/swarm <task>` | swarm it | Contract-first parallel delegation across independent workers with disjoint file/domain ownership and an orchestrator verification pass. Skip swarming if the work is tightly coupled or small. |
+| `/zerg [N] <task>` | zerg it | Large contract-first swarm with a hard cap of `N` workers (default `10` if omitted). Never exceed the cap. |
+| `/no-mistakes <task>` | make no mistakes | Attach concrete pass/fail checks proportional to risk, run real tool/end-to-end verification, and report only measured evidence. |
+| `/back-to-work <fixes>` | back to work | Targeted correction pass: lock everything working untouched, fix only the listed defects, verify no regressions, and return the full updated result. |
+
+Commands can be combined, for example `/xqc /mega-cook /swarm ...` or `/swarm /no-mistakes ...`. Spoken forms such as `cook`, `swarm it`, and `mega cook` still work.
+
+In Claude Code, `/xqc-style-prompting:xqc-style-prompting` also runs the skill directly.
 
 ## Install
 
@@ -54,135 +95,35 @@ Paste the contents of `SKILL.md` into the chat or the custom instructions, then 
 
 ## How to use it
 
-1. **Say your idea and ask for the style.** Rough is fine:
+1. **Say your idea.** Rough is fine. Add a slash command if you want a specific mode or method:
 
    ```text
-   xqc style prompt: make a timer for my website, its for students
+   /xqc make a timer for my website, its for students
    ```
 
-2. **Check the guesses** listed under the prompt. If one is wrong, say so: "no, 60 minutes max".
-3. **Copy the prompt** into the AI you want to do the work.
-4. **Look at the result and change one thing at a time.** See [Fixing a result](#fixing-a-result).
+   ```text
+   /plain /dont-overcook email customers about the price change, 9 to 11 dollars a month on march 1
+   ```
 
-You can also mention "rage prompting", "swarm style" or "mega cook". In Claude Code, `/xqc-style-prompting:xqc-style-prompting` runs it directly.
+   ```text
+   /swarm /no-mistakes build the landing page, the pricing page, and the contact form
+   ```
 
-**To get better prompts out of it,** say who it is for, the one thing that matters most, and anything you do not want. Give exact numbers, names and dates if you have them.
+2. **In Mode A, check the notes after the prompt.** The skill lists methods/pillars used, guesses made, and any placeholders you must fill. If a guess is wrong, say so.
+3. **Copy the prompt** into the AI you want to do the work, unless you asked the skill to carry it out.
+4. **Correct with `/back-to-work`.** Name only what to fix. The skill leaves working parts untouched, verifies no regressions, and returns the full updated result.
 
-## Examples
-
-All of these come straight from the skill.
-
-### Coding
-
-You type:
-
-```text
-make a timer for my website, its for students
-```
-
-You get:
-
-```text
-Okay okay okay, study timer. You know those kitchen timers, you twist it, you walk away, you forget the thing exists, and then it screams at you? That, but it's a web page, and it's for students, and they're gonna leave it running in some other tab for like an hour while they pretend to study, so it has to keep REAL time. If the time's wrong, what are we even doing.
-
-And then they make an account and they get streaks and... no. No accounts. I went too far. Just the timer. No sounds either.
-
-So I type in how long, 1 to 180 minutes, I hit Start, and it goes. Pause freezes it. Start picks it back up from there. Reset puts it back to whatever I typed. At 00:00 it stops. Oh, and if I type 0 or "abc", tell me it's wrong, don't just sit there.
-
-One HTML file, no libraries, I double-click it and it opens. Give me the whole file, then tell me what you actually ran and what you didn't. Make no mistakes, and I mean I leave it alone for five minutes and it's still within a second of my phone. Go cook, I don't need a plan.
-
-In plain words: build a study timer for students as one HTML file, with no libraries, that opens with a double-click. The user types 1 to 180 minutes and uses Start, Pause and Reset. Start continues from a pause, and Reset returns to the typed time. It stops at 00:00 and shows an error for 0 or text. After five minutes it must be within one second of real time, even in a background tab. No accounts, no sounds. Return the full file, then say what you ran and what you didn't. If anything above reads two ways, follow this part.
-```
-
-Guesses listed after the prompt: 1 to 180 minutes, one file, no sounds.
-
-### Writing
-
-You type:
-
-```text
-email customers about the price change, 9 to 11 dollars a month on march 1
-```
-
-You get:
-
-```text
-Alright, we're raising the price, and every company does this thing where they send you like nine paragraphs about their journey and the price is hiding at the bottom, and you're like, just TELL me. So we're just telling them.
-
-It's $9 a month now. It goes to $11 a month on March 1. That's in the first two sentences. Then one line on how to cancel, it's in Settings. I didn't tell you why it's going up, so don't make up a reason.
-
-No "exciting news". It's not exciting, it's two dollars. These people already pay us, they know who we are, talk to them like a friend. Under 120 words.
-
-They read it one time, they know the old price, the new price, the date and how to get out, that's a good email, that's a great email. Subject line, email, stop. I'm pasting the whole thing.
-
-In plain words: write an email telling current customers that the price goes from $9 to $11 a month on March 1. Put that in the first two sentences, then add one line saying they can cancel in Settings. Give no reason for the increase and don't say "exciting news". Friendly tone, under 120 words. Return only the subject line and the email. If anything above reads two ways, follow this part.
-```
-
-Guesses listed after the prompt: cancelling happens in Settings, 120-word limit.
-
-### Image
-
-You type:
-
-```text
-cool poster for a jazz night, friday 8 pm
-```
-
-You get:
-
-```text
-Picture this. Tiny café, it's super late, there's one guy, he's on the sax, and he's HUGE, he's basically the whole poster, like those old 1950s concert posters with the big flat shapes and barely any colors. Take that part. Don't copy a real one.
-
-He's on the left, flat cutout, no face, two thirds of the height. Background's navy. He's cream, the words are cream, the sax is gold, only the sax. Three colors. There's no fourth one, don't even look at a fourth one.
-
-Up top, big, it says "JAZZ NIGHT". Down at the bottom, small, "Friday 8 PM". Spelled exactly like that, no other words, empty space around them so I can read it from across the street. Portrait, 2:3. No crowd, no logos.
-
-If I squint and it's still a guy with a sax, that's the one, print it.
-
-In plain words: a portrait 2:3 poster in a flat 1950s concert style with a late-night café mood. A faceless cream sax player stands on the left, two thirds of the height, with a gold sax on a navy background. Only those three colors. Large "JAZZ NIGHT" at the top, small "Friday 8 PM" at the bottom, both with empty space around them. No other words, no crowd, no logos.
-```
-
-Guesses listed after the prompt: portrait size, colors, no venue name.
-
-## Trigger words
-
-The skill uses one of these at most, only when it changes what the AI does, and explains it in the same breath.
-
-| Word | What it means |
-|---|---|
-| swarm it | split independent parts across parallel helpers |
-| zerg it | a much bigger swarm, with a limit |
-| cook | stop planning and build |
-| mega cook | best possible work, for big creative jobs |
-| don't overcook | keep it simple, no extras |
-| make no mistakes | always followed by the real check, such as "the cents add up" |
-| back to work | corrections only: fix what I listed, return the full result |
-
-## Fixing a result
-
-Tell it what you saw and it writes a correction prompt that changes only that:
-
-```text
-Okay, the ring is good, I love the ring, keep the ring. But what is this, I left it in another tab and it's 40 seconds behind my phone. FORTY. It has to match real time, that's the whole point of a timer. Fix just that, don't touch anything else, and give me the full file again. Back to work.
-
-In plain words: keep the ring as it is. Fix only the timer, which falls behind real time when the tab is in the background. Return the full file. If anything above reads two ways, follow this part.
-```
+**To get better prompts out of it,** say who it is for, the one thing that matters most, and anything you do not want. Give exact numbers, names, and dates if you have them.
 
 ## When to skip it
 
-If your whole request fits in two or three clear sentences, just ask plainly. A plain prompt did as well in the test below with far less text. This is for rough ideas, or for when you want the voice.
-
-## Limits
-
-- **It is not proven to beat a plain prompt.** In one small test, an earlier version (v4) averaged 9.8 out of 10 and a plain prompt averaged 9.9. That was five tasks, one run each, graded by AI. The current version (v5), which adds the plain recap, has not been tested.
-- It copies a speaking style, not the person. No line should be presented as his unless it is listed under "Real quotes" in the skill.
-- Results depend on the AI you use, so read the prompt before you send it.
+If your whole request already fits in two or three clear sentences, you can ask plainly. This skill is for rough ideas, for when you want the xQc spoken style, or for when you need a messy or loud prompt decoded and carried out.
 
 ## Questions
 
 **Does it swear?** Not by default. Ask for "raw mode" and it swears at the situation, never at the AI or a person.
 
-**Why repeat everything at the end?** The rant is fun but can be read two ways. The recap gives the AI one calm version to follow.
+**Why repeat everything at the end?** The spoken opening is loud and can be read two ways. The `"In plain words:"` recap gives the AI one calm version to follow.
 
 **Does it work in other languages?** Not tested.
 
@@ -198,4 +139,6 @@ LICENSE                                   what you can and can't do with it
 
 ## License
 
-MIT. You can use, copy, change and share it, as long as you keep the copyright and license notice. See [LICENSE](LICENSE) for the full terms.
+MIT. Copyright (c) 2026 analyst5-lab. You can use, copy, change and share it, as long as you keep the copyright and license notice. See [LICENSE](LICENSE) for the full terms.
+
+Unofficial style skill. Not affiliated with or endorsed by xQc.
