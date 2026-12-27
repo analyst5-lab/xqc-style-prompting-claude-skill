@@ -1,6 +1,6 @@
 {
   "name": "xqc-style-prompting",
-  "description": "Marketplace for the xQc-style prompting plugin.",
+  "description": "Marketplace for the xQc-style prompting plugin v2: Mode A writes ultra-effective xQc-style, method-backed prompts; Mode B understands and carries out messy or rage-style prompts. Includes slash commands /xqc, /plain, /cook, /mega-cook, /dont-overcook, /swarm, /zerg, /no-mistakes, and /back-to-work.",
   "owner": {
     "name": "xqc-style-prompting maintainer"
   },
@@ -8,7 +8,7 @@
     {
       "name": "xqc-style-prompting",
       "source": "./",
-      "description": "Turns a rough request into a prompt written in xQc's loud, spoken style that is still a clear brief."
+      "description": "v2 writes ultra-effective xQc-style, method-backed prompts (Mode A) and understands and carries out messy or rage-style prompts (Mode B). Slash commands: /xqc, /plain, /cook, /mega-cook, /dont-overcook, /swarm, /zerg, /no-mistakes, /back-to-work."
     }
   ]
 }

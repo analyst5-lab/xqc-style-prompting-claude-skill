@@ -1,8 +1,8 @@
 {
   "name": "xqc-style-prompting",
   "displayName": "xQc-style prompting",
-  "version": "1.0.0",
-  "description": "Turns a rough request into a prompt written in xQc's loud, spoken style that is still a clear brief, ending with a plain recap. Unofficial fan-made style tool, not affiliated with or endorsed by xQc.",
+  "version": "2.0.0",
+  "description": "v2 supports Mode A (writing ultra-effective xQc-style, method-backed prompts) and Mode B (understanding and carrying out messy or rage-style prompts), plus slash commands /xqc, /plain, /cook, /mega-cook, /dont-overcook, /swarm, /zerg, /no-mistakes, and /back-to-work. Unofficial fan-made style tool, not affiliated with or endorsed by xQc.",
   "author": {
     "name": "analyst5-lab",
     "url": "https://github.com/analyst5-lab"
